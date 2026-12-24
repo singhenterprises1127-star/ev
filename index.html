@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singh Enterprises | Electric Scooter Sales, Service & Spare Parts</title>
+  <!-- Browser tab mein logo dikhane ke liye -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: linear-gradient(135deg, #0b5d1e, #128c7e);
+      color: white;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: auto;
+      border-radius: 6px;
+      background-color: white;
+      padding: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(11, 93, 30, 0.85), rgba(18, 140, 126, 0.85)),
+                  url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 25px;
+      opacity: 0.95;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #fff;
+    }
+
+    .btn-call {
+      background-color: #ffffff;
+      color: #0b5d1e;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      color: #0b5d1e;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      text-align: center;
+      border-top: 4px solid #128c7e;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #0b5d1e;
+    }
+
+    .icon {
+      font-size: 2.2rem;
+    }
+
+    /* Pricing Tier Box */
+    .tier-box {
+      background: #e9f5ee;
+      border-left: 5px solid #0b5d1e;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .contact-info strong {
+      color: #0b5d1e;
+    }
+
+    /* Inquiry Form */
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    form button {
+      width: 100%;
+      background: #0b5d1e;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #084416;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #ddd;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .logo { font-size: 1.25rem; }
+      .logo img { height: 38px; }
+      nav { margin-top: 10px; }
+      nav a { margin-left: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="Singh Enterprises Logo" />
+        <span>Singh Enterprises</span>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#parts">Spare Parts</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="margin: 0; max-width: 100%;">
+    <h1>Sabhi Brands ke Electric Scooter ka Ek Hi Bharosemand Naam</h1>
+    <p>Sales • Expert Servicing • Fast Repairing • Genuine Spare Parts (Wholesale & Retail) — Kasia, Kushinagar</p>
+    <div class="btn-group">
+      <a href="https://wa.me/919125074291?text=Namaste%20Singh%20Enterprises%2C%20mujhe%20electric%20scooter%20service%2Fspare%20parts%20ke%20baare%20mein%20jaankari%20chahiye." class="btn btn-whatsapp" target="_blank">💬 WhatsApp Par Poochhein</a>
+      <a href="tel:+919125074291" class="btn btn-call">📞 Call Now</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 class="section-title">Hamari Services</h2>
+    <p class="section-subtitle">Sabhi brands ke EV scooters ke liye complete solution</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🛵</div>
+        <h3>New Electric Scooter Sales</h3>
+        <p>Behtareen mileage aur warranty ke saath naye electric scooters ki sales.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔧</div>
+        <h3>Complete Servicing & Repair</h3>
+        <p>Battery, controller, motor, aur wiring ka expert repair aur regular maintenance.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>All-Brand Spare Parts</h3>
+        <p>Har tarah ke electric scooter ke genuine aur high-quality spare parts stock mein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spare Parts Section -->
+  <section id="parts">
+    <h2 class="section-title">Spare Parts (Wholesale & Retail)</h2>
+    <p class="section-subtitle">Shopkeepers aur customers dono ke liye alag-alag best pricing</p>
+    <div class="grid">
+      <div class="card">
+        <h3>🔋 Batteries & Chargers</h3>
+        <p>Lithium-ion & Lead-acid batteries, fast chargers, aur BMS solutions.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Controllers & Motors</h3>
+        <p>Universal & brand-specific controllers, hub motors, aur throttles.</p>
+      </div>
+      <div class="card">
+        <h3>💡 Lights, Brakes & Body</h3>
+        <p>LED headlights, brake pads/shoes, tyres, mirrors, aur body panels.</p>
+      </div>
+    </div>
+
+    <div class="tier-box">
+      <strong>Wholesale Buyers & Mechanics ke liye Special Offer!</strong><br>
+      Bulk order par wholesale rate list aur GST invoice available hai. Aaj hi WhatsApp par rate list mangwayein.
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section id="contact">
+    <h2 class="section-title">Sampark Karein (Contact Us)</h2>
+    <p class="section-subtitle">Aapki seva mein hamesha taiyaar</p>
+
+    <div class="contact-card">
+      <div class="contact-info">
+        <p><strong>Shop Name:</strong> Singh Enterprises</p>
+        <p><strong>Owner:</strong> Abhay Kumar Singh</p>
+        <p><strong>Address:</strong> Siswa Mahanth, 2 km inside Kasia Overbridge, Deoria Road, Kasia, Kushinagar, Uttar Pradesh – 274402</p>
+        <p><strong>Timing:</strong> Sunday se Friday | 9:00 AM – 7:00 PM</p>
+        <p><strong>Phone / WhatsApp:</strong> +91 9125074291</p>
+      </div>
+
+      <div>
+        <form onsubmit="sendWhatsApp(event)">
+          <input type="text" id="custName" placeholder="Aapka Naam" required />
+          <select id="inquiryType" required>
+            <option value="">Kya chahiye? (Select karein)</option>
+            <option value="Scooter Servicing / Repair">Scooter Servicing / Repair</option>
+            <option value="Retail Spare Parts">Retail Spare Parts</option>
+            <option value="Wholesale Spare Parts">Wholesale Spare Parts</option>
+            <option value="New Electric Scooter">New Electric Scooter</option>
+          </select>
+          <textarea id="custMsg" rows="3" placeholder="Scooter model ya part ka naam likhein..."></textarea>
+          <button type="submit">WhatsApp Par Inquiry Bhejein</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Singh Enterprises | Electric Scooter Sales, Service & Spare Parts | Kasia, Kushinagar</p>
+  </footer>
+
+  <script>
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const type = document.getElementById('inquiryType').value;
+      const msg = document.getElementById('custMsg').value;
+      const phone = "919125074291";
+
+      const text = `Namaste Singh Enterprises!%0AMera Naam: ${name}%0AInquiry: ${type}%0ADetails: ${msg}`;
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
