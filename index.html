@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Singh Enterprises | Electric Scooter Sales, Service & Spare Parts</title>
-  <!-- Browser tab mein logo dikhane ke liye -->
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     * {
@@ -12,6 +11,10 @@
       padding: 0;
       box-sizing: border-box;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -104,6 +107,8 @@
       text-decoration: none;
       font-weight: bold;
       transition: transform 0.2s, opacity 0.2s;
+      border: none;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -119,6 +124,12 @@
     .btn-call {
       background-color: #ffffff;
       color: #0b5d1e;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #fff;
+      border: 2px solid #fff;
     }
 
     /* Sections */
@@ -144,26 +155,147 @@
     /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
 
     .card {
       background: white;
-      padding: 25px;
+      padding: 22px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       text-align: center;
       border-top: 4px solid #128c7e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card h3 {
-      margin: 10px 0;
+      margin: 8px 0;
       color: #0b5d1e;
+      font-size: 1.15rem;
     }
 
     .icon {
       font-size: 2.2rem;
+    }
+
+    /* Catalog Search & Filter */
+    .catalog-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 16px;
+      border: 1.5px solid #128c7e;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1.5px solid #0b5d1e;
+      background: white;
+      color: #0b5d1e;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #0b5d1e;
+      color: white;
+    }
+
+    /* Product Card Image & Price */
+    .product-img-wrap {
+      width: 100%;
+      height: 170px;
+      background: #f8faf9;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e6ece9;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #e9f5ee;
+      color: #0b5d1e;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .part-desc {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .price-box {
+      background: #f4faf6;
+      border: 1px dashed #128c7e;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .retail-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0b5d1e;
+    }
+
+    .wholesale-price {
+      font-size: 0.82rem;
+      color: #444;
+      margin-top: 2px;
+    }
+
+    .card-btn {
+      display: block;
+      width: 100%;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    .card-btn:hover {
+      background: #1ebe5d;
     }
 
     /* Pricing Tier Box */
@@ -174,6 +306,35 @@
       border-radius: 8px;
       margin-top: 25px;
       text-align: center;
+    }
+
+    /* Home Service Section */
+    .home-service-box {
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      border-top: 5px solid #0b5d1e;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      align-items: start;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 15px 0;
+    }
+
+    .feature-list li {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 8px;
     }
 
     /* Contact Section */
@@ -196,7 +357,7 @@
       color: #0b5d1e;
     }
 
-    /* Inquiry Form */
+    /* Forms */
     form input, form select, form textarea {
       width: 100%;
       padding: 12px;
@@ -237,7 +398,7 @@
       .logo { font-size: 1.25rem; }
       .logo img { height: 38px; }
       nav { margin-top: 10px; }
-      nav a { margin-left: 10px; }
+      nav a { margin-left: 10px; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -252,7 +413,8 @@
       </div>
       <nav>
         <a href="#services">Services</a>
-        <a href="#parts">Spare Parts</a>
+        <a href="#catalog">Spare Parts Catalog</a>
+        <a href="#home-service">Home Service</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -261,10 +423,11 @@
   <!-- Hero Section -->
   <section class="hero" style="margin: 0; max-width: 100%;">
     <h1>Sabhi Brands ke Electric Scooter ka Ek Hi Bharosemand Naam</h1>
-    <p>Sales • Expert Servicing • Fast Repairing • Genuine Spare Parts (Wholesale & Retail) — Kasia, Kushinagar</p>
+    <p>Sales • Expert Servicing • Doorstep Home Service • Genuine Spare Parts (Wholesale & Retail) — Kasia, Kushinagar</p>
     <div class="btn-group">
+      <a href="#catalog" class="btn btn-call">📦 Spare Parts Catalog</a>
+      <a href="#home-service" class="btn btn-outline">🏠 Home Service Book Karein</a>
       <a href="https://wa.me/919125074291?text=Namaste%20Singh%20Enterprises%2C%20mujhe%20electric%20scooter%20service%2Fspare%20parts%20ke%20baare%20mein%20jaankari%20chahiye." class="btn btn-whatsapp" target="_blank">💬 WhatsApp Par Poochhein</a>
-      <a href="tel:+919125074291" class="btn btn-call">📞 Call Now</a>
     </div>
   </section>
 
@@ -284,6 +447,11 @@
         <p>Battery, controller, motor, aur wiring ka expert repair aur regular maintenance.</p>
       </div>
       <div class="card">
+        <div class="icon">🏠</div>
+        <h3>Doorstep Home Service</h3>
+        <p>Ghar par hi minor repair, breakdown checkup, ya shop ke liye pickup & drop suvidha.</p>
+      </div>
+      <div class="card">
         <div class="icon">⚙️</div>
         <h3>All-Brand Spare Parts</h3>
         <p>Har tarah ke electric scooter ke genuine aur high-quality spare parts stock mein.</p>
@@ -291,28 +459,68 @@
     </div>
   </section>
 
-  <!-- Spare Parts Section -->
-  <section id="parts">
-    <h2 class="section-title">Spare Parts (Wholesale & Retail)</h2>
-    <p class="section-subtitle">Shopkeepers aur customers dono ke liye alag-alag best pricing</p>
-    <div class="grid">
-      <div class="card">
-        <h3>🔋 Batteries & Chargers</h3>
-        <p>Lithium-ion & Lead-acid batteries, fast chargers, aur BMS solutions.</p>
-      </div>
-      <div class="card">
-        <h3>⚡ Controllers & Motors</h3>
-        <p>Universal & brand-specific controllers, hub motors, aur throttles.</p>
-      </div>
-      <div class="card">
-        <h3>💡 Lights, Brakes & Body</h3>
-        <p>LED headlights, brake pads/shoes, tyres, mirrors, aur body panels.</p>
+  <!-- Catalog Section with Photo & Price -->
+  <section id="catalog">
+    <h2 class="section-title">Spare Parts & EV Catalog</h2>
+    <p class="section-subtitle">Photo aur price ke saath genuine parts — WhatsApp par direct order karein</p>
+
+    <div class="catalog-controls">
+      <input type="text" id="partSearch" class="search-box" placeholder="🔍 Part ka naam search karein (e.g., Charger, Controller, Brake)..." onkeyup="renderCatalog()" />
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setCategory('all', this)">All Parts</button>
+        <button class="filter-btn" onclick="setCategory('battery', this)">Battery & Charger</button>
+        <button class="filter-btn" onclick="setCategory('electrical', this)">Controller, Motor & Wiring</button>
+        <button class="filter-btn" onclick="setCategory('body', this)">Brakes, Lights & Body</button>
+        <button class="filter-btn" onclick="setCategory('scooters', this)">Electric Scooters</button>
       </div>
     </div>
 
+    <!-- Cards yahan JavaScript se automatic load honge -->
+    <div class="grid" id="catalogGrid"></div>
+
     <div class="tier-box">
       <strong>Wholesale Buyers & Mechanics ke liye Special Offer!</strong><br>
-      Bulk order par wholesale rate list aur GST invoice available hai. Aaj hi WhatsApp par rate list mangwayein.
+      Bulk order par special wholesale rate list aur GST invoice available hai.
+      <a href="https://wa.me/919125074291?text=Namaste%20Singh%20Enterprises%2C%20mujhe%20Wholesale%20Spare%20Parts%20Rate%20List%20chahiye." target="_blank" style="color:#0b5d1e; font-weight:bold; margin-left:6px;">Wholesale Rate List Mangwayein →</a>
+    </div>
+  </section>
+
+  <!-- Home Service Section -->
+  <section id="home-service">
+    <h2 class="section-title">Home Service & Pickup Facility</h2>
+    <p class="section-subtitle">Kasia aur aas-paas ke area mein aasan doorstep EV support</p>
+
+    <div class="home-service-box">
+      <div>
+        <span class="badge">Doorstep Support</span>
+        <h3 style="color:#0b5d1e; font-size:1.35rem; margin-bottom:10px;">Ghar Baithe Scooter Checkup & Repair</h3>
+        <p>Agar aapki scooty mein charging, wiring, brake, ya breakdown issue hai, toh aap home service request bhej sakte hain.</p>
+        <ul class="feature-list">
+          <li>✅ <strong>On-Site Checkup:</strong> Minor electrical aur wiring faults ka spot diagnosis.</li>
+          <li>✅ <strong>Pickup & Drop:</strong> Major battery/motor/body kaam ke liye workshop transfer.</li>
+          <li>✅ <strong>Service Area:</strong> Kasia, Siswa Mahanth, Deoria Road aur nearby Kushinagar areas.</li>
+          <li>✅ <strong>Warranty Note:</strong> Physical damage, water logging, aur burnt electrical parts warranty mein cover nahi hote.</li>
+        </ul>
+        <a href="tel:+919125074291" class="btn btn-call" style="border:1.5px solid #0b5d1e;">📞 Urgent Home Service Call</a>
+      </div>
+
+      <div>
+        <form onsubmit="sendHomeServiceWhatsApp(event)">
+          <h3 style="color:#0b5d1e; margin-bottom:12px;">Book Home Service</h3>
+          <input type="text" id="hsName" placeholder="Aapka Naam" required />
+          <input type="tel" id="hsPhone" placeholder="Mobile Number" required />
+          <input type="text" id="hsArea" placeholder="Area / Landmark (e.g., Kasia Overbridge, Siswa)" required />
+          <select id="hsMode" required>
+            <option value="">Service Type Select Karein</option>
+            <option value="Doorstep Technician Visit">Doorstep Technician Visit</option>
+            <option value="Pickup & Drop to Shop">Pickup & Drop to Shop</option>
+          </select>
+          <textarea id="hsIssue" rows="3" placeholder="Scooter model aur problem likhein..."></textarea>
+          <button type="submit">WhatsApp Par Home Service Book Karein</button>
+          <p class="small-note">Visiting/pickup charge distance ke hisaab se confirm kiya jayega.</p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -336,6 +544,7 @@
           <select id="inquiryType" required>
             <option value="">Kya chahiye? (Select karein)</option>
             <option value="Scooter Servicing / Repair">Scooter Servicing / Repair</option>
+            <option value="Home Service / Pickup">Home Service / Pickup</option>
             <option value="Retail Spare Parts">Retail Spare Parts</option>
             <option value="Wholesale Spare Parts">Wholesale Spare Parts</option>
             <option value="New Electric Scooter">New Electric Scooter</option>
@@ -353,16 +562,160 @@
   </footer>
 
   <script>
+    const phone = "919125074291";
+    let currentCategory = "all";
+
+    // ==========================================
+    // YAHAN SE APNE SPARE PARTS, PHOTO & PRICE EDIT/ADD KAREIN
+    // ==========================================
+    const catalogData = [
+      {
+        name: "Smart EV Charger (48V / 60V / 72V)",
+        category: "battery",
+        badge: "Auto-Cut Protection",
+        img: "images/charger.jpg", // Apni photo ka path yahan dalein
+        desc: "Lead-Acid aur Lithium-Ion scooters ke liye fast aur safe charger.",
+        retailPrice: "₹950 – ₹1,650",
+        wholesaleNote: "Wholesale Rate: Bulk par special discount"
+      },
+      {
+        name: "Universal BLDC Controller (48V/60V 1000W)",
+        category: "electrical",
+        badge: "Heavy Duty",
+        img: "images/controller.jpg",
+        desc: "Sabhi major electric scooters ke liye high-efficiency sine-wave controller.",
+        retailPrice: "₹1,450 – ₹2,200",
+        wholesaleNote: "Wholesale Rate: Mechanics ke liye available"
+      },
+      {
+        name: "BLDC Hub Motor (10-inch / 12-inch)",
+        category: "electrical",
+        badge: "High Torque",
+        img: "images/motor.jpg",
+        desc: "Water-resistant copper winding hub motor (800W / 1000W / 1200W).",
+        retailPrice: "₹4,500 – ₹6,800",
+        wholesaleNote: "Wholesale Rate: Call/WhatsApp karein"
+      },
+      {
+        name: "EV Throttle / Accelerator Grip Set",
+        category: "electrical",
+        badge: "3-Speed Mode",
+        img: "images/throttle.jpg",
+        desc: "Smooth pickup grip with forward/reverse aur 3-speed button.",
+        retailPrice: "₹280 – ₹450",
+        wholesaleNote: "Wholesale Rate: Pack of 5/10 available"
+      },
+      {
+        name: "Disc Brake Pads & Drum Brake Shoes",
+        category: "body",
+        badge: "Long Life",
+        img: "images/brake.jpg",
+        desc: "Okinawa, Hero Electric, Ampere, aur sabhi local EV models ke liye.",
+        retailPrice: "₹150 – ₹320",
+        wholesaleNote: "Wholesale Rate: Box pack available"
+      },
+      {
+        name: "High-Beam LED Headlight Assembly",
+        category: "body",
+        badge: "Bright White LED",
+        img: "images/headlight.jpg",
+        desc: "Low battery consumption ke saath tez night visibility LED light.",
+        retailPrice: "₹450 – ₹850",
+        wholesaleNote: "Wholesale Rate: Available"
+      },
+      {
+        name: "MCB Circuit Breaker & Ignition Lock Set",
+        category: "electrical",
+        badge: "Safety Part",
+        img: "images/mcb-lock.jpg",
+        desc: "63A DC MCB breaker aur complete key-lock set.",
+        retailPrice: "₹250 – ₹550",
+        wholesaleNote: "Wholesale Rate: Available"
+      },
+      {
+        name: "New Electric Scooter (City & High-Range)",
+        category: "scooters",
+        badge: "Warranty Included",
+        img: "images/scooter.jpg",
+        desc: "70–120 km range models, tubeless tyres, aur digital meter ke saath.",
+        retailPrice: "₹52,000 se shuru",
+        wholesaleNote: "Easy Inquiry & Test Ride Available"
+      }
+    ];
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const query = document.getElementById("partSearch").value.toLowerCase().trim();
+
+      const filtered = catalogData.filter(item => {
+        const matchesCat = currentCategory === "all" || item.category === currentCategory;
+        const matchesText = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#666;">Koi matching part nahi mila. WhatsApp par part ka naam bhej kar check karein.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const waText = encodeURIComponent(`Namaste Singh Enterprises! Mujhe "${item.name}" (Price: ${item.retailPrice}) ke baare mein jaankari / order karna hai.`);
+        // Agar photo folder mein abhi nahi dali hai toh clean placeholder dikhega
+        const fallbackImg = `https://placehold.co/400x260/e9f5ee/0b5d1e?text=${encodeURIComponent(item.name.split('(')[0].trim())}`;
+
+        return `
+          <div class="card">
+            <div>
+              <div class="product-img-wrap">
+                <img src="${item.img}" alt="${item.name}" onerror="this.onerror=null; this.src='${fallbackImg}';" />
+              </div>
+              <span class="badge">${item.badge}</span>
+              <h3>${item.name}</h3>
+              <p class="part-desc">${item.desc}</p>
+            </div>
+            <div>
+              <div class="price-box">
+                <div class="retail-price">${item.retailPrice}</div>
+                <div class="wholesale-price">${item.wholesaleNote}</div>
+              </div>
+              <a class="card-btn" target="_blank" href="https://wa.me/${phone}?text=${waText}">💬 Order / Rate Poochhein</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendHomeServiceWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('hsName').value;
+      const mobile = document.getElementById('hsPhone').value;
+      const area = document.getElementById('hsArea').value;
+      const mode = document.getElementById('hsMode').value;
+      const issue = document.getElementById('hsIssue').value;
+
+      const text = `Namaste Singh Enterprises! Home Service Booking:%0A- Naam: ${name}%0A- Mobile: ${mobile}%0A- Area: ${area}%0A- Mode: ${mode}%0A- Issue: ${issue}`;
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+
     function sendWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('custName').value;
       const type = document.getElementById('inquiryType').value;
       const msg = document.getElementById('custMsg').value;
-      const phone = "919125074291";
 
       const text = `Namaste Singh Enterprises!%0AMera Naam: ${name}%0AInquiry: ${type}%0ADetails: ${msg}`;
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
     }
+
+    // Page load hote hi catalog dikhane ke liye
+    renderCatalog();
   </script>
 
 </body>
